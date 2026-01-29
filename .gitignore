@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>LEGACY FF | Bio Oficial</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial, sans-serif;}
+
+body{
+    height:100vh;
+    background:url("fundo.jpg") no-repeat center center/cover;
+    overflow:hidden;
+}
+
+/* ESCURECER FUNDO */
+.bg{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.7);
+}
+
+/* PARTÍCULAS */
+.spark{
+    position:absolute;
+    width:4px;
+    height:4px;
+    background:orange;
+    border-radius:50%;
+    box-shadow:0 0 10px orange;
+    animation: subir linear infinite;
+}
+
+@keyframes subir{
+    from{transform:translateY(100vh);opacity:1;}
+    to{transform:translateY(-10vh);opacity:0;}
+}
+
+/* CENTRAL */
+.center{
+    position:relative;
+    z-index:2;
+    height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+/* CAIXA BIO */
+.bio{
+    width:90%;
+    max-width:360px;
+    padding:35px 25px;
+    background:rgba(0,0,0,0.65);
+    border-radius:25px;
+    text-align:center;
+    position:relative;
+}
+
+/* FOGO NAS BORDAS */
+.bio::before{
+    content:"";
+    position:absolute;
+    inset:-6px;
+    border-radius:30px;
+    background:
+      radial-gradient(circle at 20% 0%, #ffae00, transparent 40%),
+      radial-gradient(circle at 80% 0%, #ff6a00, transparent 40%),
+      linear-gradient(45deg,#ff6a00,#ffcc00,#ff6a00);
+    filter:blur(12px);
+    z-index:-1;
+    animation:fogo 1.5s infinite alternate;
+}
+
+@keyframes fogo{
+    from{opacity:0.6;}
+    to{opacity:1;}
+}
+
+/* LOGO */
+.logo{
+    width:120px;
+    margin:0 auto 10px;
+    animation:logoIn 1.5s ease-out;
+    filter:drop-shadow(0 0 15px orange);
+}
+
+@keyframes logoIn{
+    from{transform:scale(0); opacity:0;}
+    to{transform:scale(1); opacity:1;}
+}
+
+/* TEXTO */
+h1{
+    color:#ffb300;
+    font-size:28px;
+    margin-bottom:8px;
+    text-shadow:0 0 10px #ffae00,0 0 25px #ff6a00;
+}
+
+.tag{
+    color:white;
+    margin-bottom:30px;
+    font-size:14px;
+    text-shadow:0 0 10px orange;
+}
+
+/* BOTÃO */
+.link{
+    display:block;
+    padding:16px;
+    border-radius:50px;
+    background:linear-gradient(45deg,#ff6a00,#ffcc00);
+    color:black;
+    font-weight:bold;
+    text-decoration:none;
+    box-shadow:0 0 15px orange,0 0 35px #ff6a00;
+    transition:.2s;
+}
+
+.link:hover{
+    transform:scale(1.1);
+}
+
+/* RODAPÉ */
+.footer{
+    margin-top:25px;
+    color:#aaa;
+    font-size:12px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+
+<!-- PARTÍCULAS -->
+<script>
+for(let i=0;i<80;i++){
+  let s=document.createElement("div");
+  s.className="spark";
+  s.style.left=Math.random()*100+"vw";
+  s.style.animationDuration=(3+Math.random()*5)+"s";
+  s.style.opacity=Math.random();
+  document.body.appendChild(s);
+}
+</script>
+
+<div class="center">
+  <div class="bio">
+
+      <!-- LOGO -->
+      <img src="logo.png" class="logo" alt="Logo da Org">
+
+      <h1>LEGACY FF</h1>
+      <div class="tag">🔥 MELHOR ORG DO MOMENTO 🔥</div>
+
+      <a class="link" href="https://discord.gg/ZYBEPMe3tr" target="_blank">
+        ⚡ ENTRAR NO DISCORD
+      </a>
+
+      <div class="footer">© LEGACY FF</div>
+  </div>
+</div>
+
+</body>
+
+
+</html>
